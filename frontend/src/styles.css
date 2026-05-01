@@ -1,0 +1,184 @@
+:root {
+  --bg: #0f1419;
+  --panel: #1a2230;
+  --panel-2: #232d3f;
+  --border: #2c3a52;
+  --text: #e6edf3;
+  --muted: #8b96a8;
+  --accent: #4fc3f7;
+  --low: #4caf50;
+  --medium: #ff9800;
+  --high: #f44336;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+header h1 {
+  margin: 0 0 4px 0;
+  font-size: 22px;
+}
+
+header .city {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.intro {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.panel h2 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+/* Connection status */
+.conn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+}
+
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--muted);
+}
+.dot.live { background: var(--low); box-shadow: 0 0 8px var(--low); }
+.dot.down { background: var(--high); }
+
+/* Metric cards */
+.metric-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.metric-card {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+}
+.metric-card .label {
+  font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;
+}
+.metric-card .value {
+  font-size: 22px; font-weight: 600; margin-top: 4px;
+}
+.metric-card .unit {
+  font-size: 12px; color: var(--muted); margin-left: 4px;
+}
+.metric-card .loc {
+  font-size: 11px; color: var(--muted); margin-top: 4px;
+}
+
+/* Event feed */
+.event-list {
+  display: flex; flex-direction: column; gap: 6px;
+  max-height: 480px; overflow-y: auto;
+}
+.event {
+  display: grid;
+  grid-template-columns: 90px 130px 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--panel-2);
+  border-left: 3px solid var(--low);
+  border-radius: 4px;
+  font-size: 13px;
+}
+.event.medium { border-left-color: var(--medium); }
+.event.high { border-left-color: var(--high); }
+.event .ts { color: var(--muted); font-family: monospace; font-size: 11px; }
+.event .type { font-weight: 600; font-size: 12px; }
+.event .msg { color: var(--text); }
+
+.severity-pill {
+  display: inline-block;
+  padding: 1px 8px; border-radius: 999px; font-size: 10px;
+  text-transform: uppercase; font-weight: 600;
+}
+.severity-pill.low { background: var(--low); color: #fff; }
+.severity-pill.medium { background: var(--medium); color: #fff; }
+.severity-pill.high { background: var(--high); color: #fff; }
+
+/* Alerts */
+.alert-list { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; }
+.alert-item {
+  padding: 10px 12px; border-radius: 6px; background: var(--panel-2);
+  border-left: 4px solid var(--medium); font-size: 13px;
+}
+.alert-item.high { border-left-color: var(--high); }
+.alert-item .alert-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 12px; color: var(--muted); }
+
+/* Analytics */
+.kv {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  font-size: 13px;
+}
+.kv .k { color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; }
+.kv .v { font-weight: 600; text-align: right; }
+
+.section-title { font-size: 12px; color: var(--muted); margin-top: 14px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 32px; }
